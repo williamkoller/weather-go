@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+
+	"github.com/joho/godotenv"
 )
 
 type WeatherResponse struct {
@@ -49,6 +51,7 @@ func getWeather(city string, apiKey string) (*WeatherResponse, error) {
 }
 
 func main() {
+	_ = godotenv.Load()
 	if len(os.Args) < 2 {
 		fmt.Println("Uso: weather <cidade>")
 		return
